@@ -217,7 +217,8 @@ const PROJECTS = [
   },
 ];
 
-const FORM_ENDPOINT = "https://formsubmit.co/ajax/Jerca2@hotmail.com";
+const FORM_ENDPOINT = "https://gforms.org/ajax/Jerca2@hotmail.com";
+const FORM_PAGE_URL = "https://www.jercaservices.com/";
 
 let activeFilter = "All";
 let activeLightboxIndex = 0;
@@ -443,6 +444,20 @@ function init() {
 
     formStatus.textContent = "Sending…";
     const formData = new FormData(form);
+    formData.set("_url", window.location.origin + window.location.pathname || FORM_PAGE_URL);
+
+    const showConfirm = (title, body, icon) => {
+      const iconWrap = document.getElementById("confirm-icon-wrap");
+      const failed = icon === "alert-circle";
+      iconWrap.className = failed
+        ? "mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-red-50 text-red-600"
+        : "mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-amber-tint text-amberbrand";
+      iconWrap.innerHTML = `<i data-lucide="${icon}" class="w-8 h-8"></i>`;
+      document.getElementById("confirm-title").textContent = title;
+      document.getElementById("confirm-body").textContent = body;
+      document.getElementById("confirm-modal").classList.remove("hidden");
+      lucide.createIcons();
+    };
 
     try {
       const response = await fetch(FORM_ENDPOINT, {
@@ -451,32 +466,34 @@ function init() {
         body: formData,
       });
       const result = await response.json().catch(() => ({}));
+      const accepted = result.success === true;
+      const waitingForActivation = result.activation === true;
 
-      if (response.ok) {
-        document.getElementById("confirm-title").textContent = "Message sent successfully!";
-        document.getElementById("confirm-body").textContent =
-          `Thanks, ${name}! Your ${service} request was sent. Jerca Services responds within 24 hours via Jerca2@hotmail.com or (239) 692-3133.`;
-        document.getElementById("confirm-modal").classList.remove("hidden");
-        lucide.createIcons();
+      if (accepted) {
+        showConfirm(
+          "Message sent successfully!",
+          `Thanks, ${name}! Your ${service} request was sent. Jerca Services responds within 24 hours via Jerca2@hotmail.com or (239) 692-3133.`,
+          "check-circle-2"
+        );
         form.reset();
         formStatus.textContent = "";
+      } else if (waitingForActivation) {
+        const pending =
+          "Your request was received and will be emailed to Jerca2@hotmail.com after that inbox confirms the form. You can also call (239) 692-3133.";
+        formStatus.textContent = pending;
+        showConfirm("Request received", pending, "mail");
+        form.reset();
       } else {
         const fail =
           result.message ||
           "The request did not send. Call (239) 692-3133 or email Jerca2@hotmail.com.";
         formStatus.textContent = fail;
-        document.getElementById("confirm-title").textContent = "Message not sent";
-        document.getElementById("confirm-body").textContent = fail;
-        document.getElementById("confirm-modal").classList.remove("hidden");
-        lucide.createIcons();
+        showConfirm("Message not sent", fail, "alert-circle");
       }
     } catch (error) {
       const fail = "Network error. Call (239) 692-3133 or email Jerca2@hotmail.com.";
       formStatus.textContent = fail;
-      document.getElementById("confirm-title").textContent = "Message not sent";
-      document.getElementById("confirm-body").textContent = fail;
-      document.getElementById("confirm-modal").classList.remove("hidden");
-      lucide.createIcons();
+      showConfirm("Message not sent", fail, "alert-circle");
     }
   });
 
