@@ -160,14 +160,6 @@ const PROJECTS = [
     badge: "Interior Finish",
   },
   {
-    title: "Roof Cleaning, Before and After",
-    category: "Cleaning",
-    service: "Pressure Cleaning",
-    image: "assets/2025_projects/roof_pressure_cleaning2.jpg",
-    desc: "Barrel tile roof in Ave Maria, shown half cleaned after pressure cleaning.",
-    badge: "Roof Cleaning",
-  },
-  {
     title: "Tile Roof Pressure Cleaning",
     category: "Cleaning",
     service: "Pressure Cleaning",
@@ -222,14 +214,6 @@ const PROJECTS = [
     image: "assets/2025_projects/Interior_Design.jpg",
     desc: "Wood slat feature wall with a floating console and round mirror.",
     badge: "Interior Detail",
-  },
-  {
-    title: "Custom Shelving and Cabinetry",
-    category: "Woodworking",
-    service: "General Woodworking",
-    image: "assets/carpentry1.webp",
-    desc: "Tailored residential woodworking installation crafted for clean fit and lasting joinery.",
-    badge: "Custom Build",
   },
 ];
 
