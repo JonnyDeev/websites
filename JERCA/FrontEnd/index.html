@@ -7,444 +7,627 @@
       name="google-site-verification"
       content="_wIuMIPYLJgJSUkKb9QlhiL7dWjGytnLThBWuJZzyec"
     />
-    <link
-      href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css"
-      rel="stylesheet"
+    <meta
+      name="description"
+      content="JERCA Services handles home repairs, painting, pressure cleaning, cleaning, woodworking, and hurricane shutter installation in Ave Maria, FL. Call (239) 692-3133 or request a quote."
     />
+    <title>JERCA Services | Home repairs in Ave Maria, FL</title>
+    <link rel="icon" href="assets/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="assets/favicon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/icon?family=Material+Icons"
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Nunito+Sans:wght@400;600;700&display=swap"
       rel="stylesheet"
-    />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
     />
     <link
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/lightgallery@2.7.1/css/lightgallery-bundle.min.css"
     />
     <link rel="stylesheet" href="styles/styles.css" />
-    <link rel="stylesheet" href="styles/gallery_filters.css" />
-    <!-- <link rel="stylesheet" href="styles/test.css" /> -->
-    <meta
-      name="description"
-      content="Jerca Services offers professional home services including construction, cleaning, and more."
-    />
-
-    <title>Jerca Services</title>
   </head>
   <body>
-    <!-- NAVIGATION -->
-    <nav>
-      <div class="nav__header">
-        <div class="nav__logo">
-          <a href="#" class="logo">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="brand" href="#top">
+          <img
+            src="assets/logo_transparent_bg.png"
+            alt="JERCA Services"
+            width="52"
+            height="48"
+          />
+        </a>
+        <nav class="site-nav" id="site-nav" aria-label="Primary">
+          <a href="#services">Services</a>
+          <a href="#projects">Our work</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <div class="site-header__actions">
+          <a class="btn btn--ghost" href="tel:2396923133">Call</a>
+          <a class="btn btn--gold header-quote" href="#contact">Get a quote</a>
+          <button
+            class="menu-btn"
+            id="menu-btn"
+            type="button"
+            aria-expanded="false"
+            aria-controls="site-nav"
+          >
+            Menu
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top">
+        <div class="hero__copy">
+          <p class="hero__place">Ave Maria, FL</p>
+          <h1>Home repairs and improvements in Ave Maria, FL</h1>
+          <p class="hero__lead">
+            JERCA Services handles construction, painting, cleaning, woodworking,
+            and hurricane shutters for homes in Ave Maria. Over 15 years of
+            hands-on work.
+          </p>
+          <div class="hero__cta">
+            <a class="btn btn--gold" href="tel:2396923133"
+              >Call (239) 692-3133</a
+            >
+            <a class="btn btn--line" href="#contact">Get a quote</a>
+          </div>
+        </div>
+        <figure class="hero__photo">
+          <img
+            src="assets/2025_projects/roof_pressure_cleaning2.jpg"
+            alt="Barrel tile roof in Ave Maria, half cleaned, with the neighborhood beyond"
+          />
+          <figcaption>Roof pressure cleaning, Ave Maria</figcaption>
+        </figure>
+      </section>
+
+      <section class="services" id="services">
+        <div class="section-head">
+          <h2>Services in Ave Maria</h2>
+          <p>
+            Each job below is work this crew already does on local homes. Pick a
+            service, look at the photos, then call or send a quote request.
+          </p>
+        </div>
+
+        <article class="service-row">
+          <a class="service-row__photo" href="#projects" data-jump-filter="construction">
             <img
-              src="assets/logo_transparent_bg.png"
-              alt="logo"
-              class="logo__image"
+              src="assets/2025_projects/patio_floor_restoring.jpg"
+              alt="Restored covered patio floor in Ave Maria"
             />
           </a>
-        </div>
-        <ul class="nav__links" id="nav-links">
-          <li><a href="#">Home</a></li>
-          <li><a href="#services">Services</a></li>
-          <li><a href="#projects">Our Work</a></li>
-          <li><a href="#testimonials">Testimonials</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-        <span class="logo">Jerca Services</span>
-        <div class="nav__menu__btn" id="menu-btn">
-          <i class="ri-menu-line"></i>
-        </div>
-      </div>
-    </nav>
-    <!-- HERO SECTION -->
-    <section class="section__container section__hero">
-      <div class="section__content">
-        <div class="section__hero-image">
-          <img src="assets/hero_image.webp" alt="hero_image" />
-        </div>
-        <div class="section__hero-content">
-          <h4>Professional <span>work</span></h4>
-          <p>
-            Professional home repairs and improvements with over 15 years of
-            experience. No job too big or small - we fix it all!
-          </p>
-          <div class="cta-container">
-            <button class="section__hero-btn" id="contact-btn">
-              Get a Quote
-            </button>
-            <a href="tel:2396923133" class="call-btn">
-              <i class="ri-phone-line"></i>Call us now: (239)-692-3133
-            </a>
+          <div class="service-row__copy">
+            <h3>General construction</h3>
+            <p>
+              Patio and driveway repair, floor restoring, and outdoor kitchen
+              builds. From a cracked slab to a finished lanai.
+            </p>
+            <a href="#projects" data-jump-filter="construction">See construction photos</a>
           </div>
-        </div>
-      </div>
-    </section>
-    <!-- SERVICES PROVIDED -->
-    <section class="section__container section__services" id="services">
-      <div class="section__services-header">
-        <h4>Professional Home Services in Ave Maria, FL</h4>
-        <p class="text-light">
-          We provide comprehensive handyman services to keep your home in
-          perfect condition.
-        </p>
-      </div>
-      <div class="section__services-content">
-        <div class="section__services-card">
-          <div class="section__services-card-icon">
-            <span class="material-symbols-outlined">construction</span>
-          </div>
-          <h4>General Construction</h4>
-          <p class="text-light">
-            From minor repairs to major renovations, we handle all aspects of
-            general construction with precision and care.
-          </p>
-        </div>
-        <div class="section__services-card">
-          <div class="section__services-card-icon">
-            <span class="material-symbols-outlined">format_paint</span>
-          </div>
-          <h4>Painting</h4>
-          <p class="text-light">
-            Transform your space with our professional painting services.
-            Interior or exterior, we deliver flawless results.
-          </p>
-        </div>
-        <div class="section__services-card">
-          <div class="section__services-card-icon">
-            <img src="assets/pw-icon-transparent.png" alt="pressure-cleaning" />
-          </div>
-          <h4>Pressure Cleaning</h4>
-          <p class="text-light">
-            Restore the beauty of your surfaces with our thorough pressure
-            cleaning services for driveways, decks, and more.
-          </p>
-        </div>
-        <div class="section__services-card">
-          <div class="section__services-card-icon">
-            <span class="material-symbols-outlined">cleaning_services</span>
-          </div>
-          <h4>General Cleaning</h4>
-          <p class="text-light">
-            Our general cleaning services ensure that your property is spotless
-            using eco-friendly products and methods.
-          </p>
-        </div>
-        <!-- <div class="section__services-card">
-          <div class="section__services-card-icon">
-            <span class="material-symbols-outlined"
-              ><span class="material-symbols-outlined"> plumbing </span></span
-            >
-          </div>
-          <h4 style="text-align: center">Plumbing Services</h4>
-          <p class="text-light">
-            Our plumbing services cover everything from leaky faucets to
-            complete installations, ensuring your plumbing systems run smoothly.
-          </p>
-        </div> -->
-        <div class="section__services-card">
-          <div class="section__services-card-icon">
-            <span class="material-symbols-outlined"
-              ><span class="material-symbols-outlined"> carpenter </span></span
-            >
-          </div>
-          <h4 style="text-align: center">General Woodworking</h4>
-          <p class="text-light">
-            Discover craftsmanship and creativity with our expert woodworking
-            services. Transforming ideas into beautiful, lasting pieces for your
-            home or project.
-          </p>
-        </div>
-        <div class="section__services-card">
-          <div class="section__services-card-icon">
-            <span class="material-symbols-outlined"
-              ><span class="material-symbols-outlined">
-                house_with_shield
-              </span></span
-            >
-          </div>
-          <h4 style="text-align: center">Hurricane Shutters installation</h4>
-          <p class="text-light">
-            Protect your home from the elements with our professional installation
-            and maintenance of hurricane shutters, ensuring safety and peace of mind.
-          </p>
-        </div>
-      </div>
-    </section>
-    <!-- GALLERY -->
-    <section class="section__container section__projects" id="projects">
-      <div class="section__projects-header">
-        <h4>Recent Projects</h4>
-        <p class="text-light">Take a look at some of our recent work</p>
-        <div class="gallery-filters">
-          <button class="filter-btn active" data-filter="all">All</button>
-          <button class="filter-btn" data-filter="construction">Construction</button>
-          <button class="filter-btn" data-filter="painting">Painting</button>
-          <button class="filter-btn" data-filter="cleaning">Cleaning</button>
-          <button class="filter-btn" data-filter="woodworking">Woodworking</button>
-        </div>
-      </div>
-      <div class="section__projects-gallery">
-        <section id="gallery">
-          <!-- General Construction -->
-          <a href="assets/patio_redesign.jpg" data-category="construction">
-            <img src="assets/patio_redesign.jpg" alt="Professional Patio Redesign in Ave Maria, FL" />
+        </article>
+
+        <article class="service-row service-row--flip">
+          <a class="service-row__photo" href="#projects" data-jump-filter="painting">
+            <img
+              src="assets/2025_projects/bathroom_redecor4.jpg"
+              alt="Finished bathroom remodel with painted walls in Ave Maria"
+            />
           </a>
-          <a href="assets/waterprofing_patio.jpg" data-category="construction">
+          <div class="service-row__copy">
+            <h3>Painting</h3>
+            <p>
+              Interior rooms, including bathroom and kitchen remodels where the
+              walls, trim, and finishes have to look clean when the job is done.
+            </p>
+            <a href="#projects" data-jump-filter="painting">See painting photos</a>
+          </div>
+        </article>
+
+        <article class="service-row">
+          <a class="service-row__photo" href="#projects" data-jump-filter="cleaning">
+            <img
+              src="assets/2025_projects/roof_pressure_cleaning3.jpg"
+              alt="Tile roof with a cleaned section beside a dark uncleaned strip"
+            />
+          </a>
+          <div class="service-row__copy">
+            <h3>Pressure cleaning</h3>
+            <p>
+              Roof and surface cleaning for Florida tile roofs, driveways, and
+              outdoor areas that collect dirt, algae, and weather stains.
+            </p>
+            <a href="#projects" data-jump-filter="cleaning">See cleaning photos</a>
+          </div>
+        </article>
+
+        <article class="service-row service-row--flip">
+          <div class="service-row__photo service-row__photo--plain">
+            <p>House cleaning for Ave Maria homes</p>
+          </div>
+          <div class="service-row__copy">
+            <h3>General cleaning</h3>
+            <p>
+              Interior cleaning for houses that need a full reset after a
+              project or between occupants. Ask for a quote with the rooms and
+              timing.
+            </p>
+            <a href="#contact">Request a cleaning quote</a>
+          </div>
+        </article>
+
+        <article class="service-row">
+          <a class="service-row__photo" href="#projects" data-jump-filter="woodworking">
+            <img
+              src="assets/2025_projects/interiror_shelving.jpg"
+              alt="Built-in media wall with lit shelves and a fireplace"
+            />
+          </a>
+          <div class="service-row__copy">
+            <h3>General woodworking</h3>
+            <p>
+              Built-in shelving, media walls, cabinetry, and trim. Custom pieces
+              fitted to the room, not a catalog kit.
+            </p>
+            <a href="#projects" data-jump-filter="woodworking">See woodworking photos</a>
+          </div>
+        </article>
+
+        <article class="service-row service-row--flip">
+          <div class="service-row__photo service-row__photo--plain">
+            <p>Hurricane shutter installation</p>
+          </div>
+          <div class="service-row__copy">
+            <h3>Hurricane shutters</h3>
+            <p>
+              Installation and maintenance of hurricane shutters so the house is
+              ready before a storm, not during one.
+            </p>
+            <a href="#contact">Ask about shutter installation</a>
+          </div>
+        </article>
+      </section>
+
+      <section class="projects" id="projects">
+        <div class="section-head">
+          <h2>Our work</h2>
+          <p>Recent jobs. Open a photo to see it larger.</p>
+        </div>
+        <div class="gallery-filters" role="tablist" aria-label="Project filters">
+          <button class="filter-btn active" type="button" data-filter="all">
+            All
+          </button>
+          <button class="filter-btn" type="button" data-filter="construction">
+            Construction
+          </button>
+          <button class="filter-btn" type="button" data-filter="painting">
+            Painting
+          </button>
+          <button class="filter-btn" type="button" data-filter="cleaning">
+            Cleaning
+          </button>
+          <button class="filter-btn" type="button" data-filter="woodworking">
+            Woodworking
+          </button>
+        </div>
+        <div class="gallery" id="gallery">
+          <a
+            href="assets/2025_projects/patio_floor_restoring.jpg"
+            data-category="construction"
+            data-sub-html="Patio floor restoring"
+          >
+            <img
+              src="assets/2025_projects/patio_floor_restoring.jpg"
+              alt="Restored covered patio floor"
+            />
+            <span>Patio floor restoring</span>
+          </a>
+          <a
+            href="assets/patio_redesign.jpg"
+            data-category="construction"
+            data-sub-html="Patio redesign"
+          >
+            <img src="assets/patio_redesign.jpg" alt="Patio redesign in progress" />
+            <span>Patio redesign</span>
+          </a>
+          <a
+            href="assets/waterprofing_patio.jpg"
+            data-category="construction"
+            data-sub-html="Patio waterproofing"
+          >
             <img
               src="assets/waterprofing_patio.jpg"
-              alt="Professional Patio Waterproofing in Ave Maria, FL"
+              alt="Waterproofed covered patio"
             />
+            <span>Patio waterproofing</span>
           </a>
-          <a href="assets/driveway_repair.jpg" data-category="construction">
-            <img src="assets/driveway_repair.jpg" alt="Professional Driveway Repair in Ave Maria, FL" />
+          <a
+            href="assets/driveway_repair.jpg"
+            data-category="construction"
+            data-sub-html="Driveway crack repair"
+          >
+            <img src="assets/driveway_repair.jpg" alt="Driveway crack repair" />
+            <span>Driveway crack repair</span>
           </a>
-          <a href="assets/driveway_redo.jpg" data-category="construction">
-            <img src="assets/driveway_redo.jpg" alt="Professional Driveway Redo in Ave Maria, FL" />
+          <a
+            href="assets/driveway_redo.jpg"
+            data-category="construction"
+            data-sub-html="Driveway redo"
+          >
+            <img src="assets/driveway_redo.jpg" alt="Fresh concrete driveway pour" />
+            <span>Driveway redo</span>
           </a>
-          <!-- Painting -->
-          
-
-          
-
-          <!-- Woodworking -->
-          <a href="assets/carpentry1.webp" data-category="woodworking">
-            <img src="assets/carpentry1.webp" alt="Professional Custom Woodworking in Ave Maria, FL" />
-          </a>
-          <a href="assets/carpentry2.webp" data-category="woodworking">
-            <img src="assets/carpentry2.webp" alt="Professional Custom Woodworking in Ave Maria, FL" />
-          </a>
-          <a href="assets/carpentry3.webp" data-category="woodworking">
-            <img src="assets/carpentry3.webp" alt="Professional Custom Woodworking in Ave Maria, FL" />
-          </a>
-          <a href="assets/carpentry4.webp" data-category="woodworking">
-            <img src="assets/carpentry4.webp" alt="Professional Custom Woodworking in Ave Maria, FL" />
-          </a>
-        </section>
-      </div>
-    </section>
-    <!-- TESTIMONIALS -->
-    <section class="section__container section__testimonials" id="testimonials">
-      <div class="section__testimonials-header">
-        <h4>What Our Clients Say</h4>
-
-        <p class="text-light">
-          Don't just take our word for it - hear from our satisfied customers
-        </p>
-      </div>
-      <div class="section__testimonials-card-container">
-        <div class="swiper">
-          <div class="swiper-wrapper">
-            <div class="swiper-slide">
-              <div class="testimony-card">
-                ⭐⭐⭐⭐⭐
-                <p class="text-light">
-                  <i>
-                    "Jerca Services did an amazing job with our kitchen
-                    renovation. They were professional, on time, and the quality
-                    of work exceeded our expectations."
-                  </i>
-                </p>
-
-                <h4>Sarah Johnson</h4>
-                <p class="text-light">Homeowner</p>
-              </div>
-            </div>
-            <div class="swiper-slide">
-              <div class="testimony-card">
-                ⭐⭐⭐⭐⭐
-                <p class="text-light">
-                  <i>
-                    "We've worked with Jerca in multiple properties and they
-                    consistently deliver excellent results. Their pressure
-                    cleaning service brought new life to our older buildings."
-                  </i>
-                </p>
-
-                <h4>Jacob Green</h4>
-                <p class="text-light">Property Manager</p>
-              </div>
-            </div>
-            <div class="swiper-slide">
-              <div class="testimony-card">
-                ⭐⭐⭐⭐⭐
-                <p class="text-light">
-                  <i>
-                    "The painting job they did on our home was flawless. The
-                    attention to detail and clean work area made the experience
-                    stress-free."
-                  </i>
-                </p>
-
-                <h4>Mike Sullivan</h4>
-                <p class="text-light">Building Manager</p>
-              </div>
-            </div>
-            <div class="swiper-slide">
-              <div class="testimony-card">
-                ⭐⭐⭐⭐⭐
-                <p class="text-light">
-                  <i>
-                    "Jerca Services transformed my home with their exceptional
-                    painting and cleaning services. Highly recommend!"
-                  </i>
-                </p>
-
-                <h4>Paul Stevens</h4>
-                <p class="text-light">Homeowner</p>
-              </div>
-            </div>
-          </div>
-          <div class="swiper-pagination"></div>
-        </div>
-      </div>
-    </section>
-    <!-- CONTACT FORM -->
-    <section class="section__container section__contact" id="contact">
-      <div class="section__contact-header">
-        <h4>Contact Us</h4>
-        <p class="text-light">
-          Have a question or need a quote? Get in touch with us today!
-        </p>
-      </div>
-      <div class="form-container">
-        <form id="contact-form">
-          <div class="form-group">
-            <label for="name">Name</label>
-            <input
-              type="text"
-              id="name"
-              name="name"
-              placeholder="Your full name"
-              required
+          <a
+            href="assets/2025_projects/outdoor_kitchen_redesign.jpg"
+            data-category="construction"
+            data-sub-html="Outdoor kitchen redesign"
+          >
+            <img
+              src="assets/2025_projects/outdoor_kitchen_redesign.jpg"
+              alt="Outdoor kitchen with navy cabinets and a stainless grill"
             />
-          </div>
-          <div class="form-group">
-            <label for="email">Email</label>
-            <input
-              type="email"
-              id="email"
-              name="email"
-              placeholder="Your email address"
-              required
+            <span>Outdoor kitchen redesign</span>
+          </a>
+          <a
+            href="assets/2025_projects/exterior_kitchen4.jpg"
+            data-category="construction"
+            data-sub-html="Outdoor kitchen with stone wall"
+          >
+            <img
+              src="assets/2025_projects/exterior_kitchen4.jpg"
+              alt="Outdoor kitchen with stacked stone wall and steel hood"
             />
-          </div>
-          <div class="form-group">
-            <label for="service">Service Needed</label>
-            <select name="service" id="service">
-              <option value="default">Select a service</option>
-              <option value="repairing">General Repairing</option>
-              <option value="painting">Painting</option>
-              <option value="plumbing">Plumbing</option>
-              <option value="pressure-washing">Pressure Washing</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="message">Message</label>
-            <textarea
-              name="message"
-              id="message"
-              placeholder="Tell us about your project"
-              cols="4"
-              rows="5"
-            ></textarea>
-          </div>
-          <button type="submit">
-            <span class="material-symbols-outlined">Send</span>
-            Send Message
-          </button>
-        </form>
-        <div class="section__contact-contact-info">
-          <div class="contact-group">
-            <span class="material-symbols-outlined">phone</span>
-            <div>
-              <h4>Phone</h4>
-              <p class="text-light">(239) 692-3133</p>
-              <p class="text-light">Available 24/7!</p>
-            </div>
-          </div>
-          <div class="contact-group">
-            <span class="material-symbols-outlined">email</span>
-            <div>
-              <h4>Email</h4>
-              <p class="text-light">Jerca2@hotmail.com</p>
-              <p class="text-light">Get your response within 24hrs!</p>
-            </div>
-          </div>
-          <div class="contact-group">
-            <span class="material-symbols-outlined">map</span>
-            <div>
-              <h4>Location</h4>
-              <p class="text-light">5412 Cameron Dr</p>
-              <p class="text-light">Ave Maria, FL</p>
-            </div>
-          </div>
+            <span>Outdoor kitchen, stone wall</span>
+          </a>
+          <a
+            href="assets/2025_projects/exterior_kitchen2.jpg"
+            data-category="construction"
+            data-sub-html="Lanai outdoor kitchen"
+          >
+            <img
+              src="assets/2025_projects/exterior_kitchen2.jpg"
+              alt="Lanai outdoor kitchen with dark tile backsplash"
+            />
+            <span>Lanai outdoor kitchen</span>
+          </a>
+          <a
+            href="assets/exterior_kitchen2.jpg"
+            data-category="construction"
+            data-sub-html="Outdoor kitchen with marble backsplash"
+          >
+            <img
+              src="assets/exterior_kitchen2.jpg"
+              alt="Outdoor kitchen with marble-look backsplash"
+            />
+            <span>Outdoor kitchen, marble backsplash</span>
+          </a>
+
+          <a
+            href="assets/2025_projects/bathroom_redecor4.jpg"
+            data-category="painting"
+            data-sub-html="Bathroom remodel"
+          >
+            <img
+              src="assets/2025_projects/bathroom_redecor4.jpg"
+              alt="Bathroom remodel with painted walls and marble tile"
+            />
+            <span>Bathroom remodel</span>
+          </a>
+          <a
+            href="assets/2025_projects/baathroom_redecor.jpg"
+            data-category="painting"
+            data-sub-html="Primary bath remodel"
+          >
+            <img
+              src="assets/2025_projects/baathroom_redecor.jpg"
+              alt="Primary bathroom with freestanding tub and glass shower"
+            />
+            <span>Primary bath remodel</span>
+          </a>
+          <a
+            href="assets/2025_projects/bathroom_redecor2.jpg"
+            data-category="painting"
+            data-sub-html="Bath with freestanding tub"
+          >
+            <img
+              src="assets/2025_projects/bathroom_redecor2.jpg"
+              alt="Bathroom with marble walls and a freestanding tub"
+            />
+            <span>Bath, freestanding tub</span>
+          </a>
+          <a
+            href="assets/2025_projects/bathroom_redecor3.jpg"
+            data-category="painting"
+            data-sub-html="Tub and shower remodel"
+          >
+            <img
+              src="assets/2025_projects/bathroom_redecor3.jpg"
+              alt="White subway tile tub and shower remodel"
+            />
+            <span>Tub and shower remodel</span>
+          </a>
+          <a
+            href="assets/bathroom2.jpg"
+            data-category="painting"
+            data-sub-html="Bathroom finish work"
+          >
+            <img
+              src="assets/bathroom2.jpg"
+              alt="Finished bathroom with tub, glass shower, and painted walls"
+            />
+            <span>Bathroom finish work</span>
+          </a>
+          <a
+            href="assets/modern_kitchen2.jpg"
+            data-category="painting"
+            data-sub-html="Kitchen remodel"
+          >
+            <img
+              src="assets/modern_kitchen2.jpg"
+              alt="Kitchen remodel with painted walls and new cabinets"
+            />
+            <span>Kitchen remodel</span>
+          </a>
+
+          <a
+            href="assets/2025_projects/roof_pressure_cleaning2.jpg"
+            data-category="cleaning"
+            data-sub-html="Roof cleaning, before and after"
+          >
+            <img
+              src="assets/2025_projects/roof_pressure_cleaning2.jpg"
+              alt="Tile roof half cleaned"
+            />
+            <span>Roof cleaning, before and after</span>
+          </a>
+          <a
+            href="assets/2025_projects/roof_pressure_cleaning3.jpg"
+            data-category="cleaning"
+            data-sub-html="Tile roof pressure cleaning"
+          >
+            <img
+              src="assets/2025_projects/roof_pressure_cleaning3.jpg"
+              alt="Pressure cleaned tile roof beside a lake"
+            />
+            <span>Tile roof pressure cleaning</span>
+          </a>
+          <a
+            href="assets/2025_projects/roof_pressure_cleaning4.jpg"
+            data-category="cleaning"
+            data-sub-html="Cleaned barrel tile roof"
+          >
+            <img
+              src="assets/2025_projects/roof_pressure_cleaning4.jpg"
+              alt="Cleaned barrel tile roof above palms"
+            />
+            <span>Cleaned barrel tile roof</span>
+          </a>
+          <a
+            href="assets/roof_cleaning1.jpg"
+            data-category="cleaning"
+            data-sub-html="Roof tile cleaning"
+          >
+            <img
+              src="assets/roof_cleaning1.jpg"
+              alt="Roof tiles during cleaning"
+            />
+            <span>Roof tile cleaning</span>
+          </a>
+          <a
+            href="assets/roof_cleaning2.jpg"
+            data-category="cleaning"
+            data-sub-html="Roof cleaning over the neighborhood"
+          >
+            <img
+              src="assets/roof_cleaning2.jpg"
+              alt="Cleaned tile roof overlooking nearby houses"
+            />
+            <span>Roof cleaning, neighborhood view</span>
+          </a>
+          <a
+            data-category="cleaning"
+            data-video='{"source": [{"src":"assets/2025_projects/roof_pressure_cleaning.mp4", "type":"video/mp4"}], "attributes": {"preload": false, "playsinline": true, "controls": true}}'
+            data-sub-html="Roof pressure cleaning video"
+          >
+            <img
+              src="assets/2025_projects/roof_pressure_cleaning4.jpg"
+              alt="Play roof pressure cleaning video"
+            />
+            <span>Watch roof cleaning</span>
+          </a>
+
+          <a
+            href="assets/2025_projects/interiror_shelving.jpg"
+            data-category="woodworking"
+            data-sub-html="Built-in media wall"
+          >
+            <img
+              src="assets/2025_projects/interiror_shelving.jpg"
+              alt="Built-in media wall with shelves"
+            />
+            <span>Built-in media wall</span>
+          </a>
+          <a
+            href="assets/2025_projects/interior_extra_shelving.jpg"
+            data-category="woodworking"
+            data-sub-html="Fireplace media wall"
+          >
+            <img
+              src="assets/2025_projects/interior_extra_shelving.jpg"
+              alt="Wall-mounted television above an electric fireplace"
+            />
+            <span>Fireplace media wall</span>
+          </a>
+          <a
+            href="assets/2025_projects/Interior_Design.jpg"
+            data-category="woodworking"
+            data-sub-html="Entry feature wall"
+          >
+            <img
+              src="assets/2025_projects/Interior_Design.jpg"
+              alt="Wood slat feature wall with floating console and round mirror"
+            />
+            <span>Entry feature wall</span>
+          </a>
+          <a
+            href="assets/carpentry1.webp"
+            data-category="woodworking"
+            data-sub-html="Custom shelving and cabinetry"
+          >
+            <img
+              src="assets/carpentry1.webp"
+              alt="Custom kitchen cabinetry and living-room shelving"
+            />
+            <span>Custom shelving and cabinetry</span>
+          </a>
+          <a
+            href="assets/carpentry3.webp"
+            data-category="woodworking"
+            data-sub-html="Kitchen cabinetry"
+          >
+            <img
+              src="assets/carpentry3.webp"
+              alt="Light wood kitchen cabinetry"
+            />
+            <span>Kitchen cabinetry</span>
+          </a>
+          <a
+            href="assets/carpentry4.webp"
+            data-category="woodworking"
+            data-sub-html="Kitchen island and millwork"
+          >
+            <img
+              src="assets/carpentry4.webp"
+              alt="Wood kitchen island and built-in cabinets"
+            />
+            <span>Kitchen island and millwork</span>
+          </a>
         </div>
-      </div>
-      <dialog id="modal">
-        <div class="modal-content">
-          <p id="modal-msg">Message was sent succesfully!</p>
-          <button id="closeModal" type="button">Close</button>
-        </div>
-      </dialog>
-    </section>
-    <!-- FOOTER -->
-    <footer class="section__container section__footer">
-      <div class="section__footer-content">
-        <div class="section__footer-header">
-          <h4>Jerca Services</h4>
-          <p class="text-light">
-            Your trusted partner in construction and cleaning services.
+      </section>
+
+      <section class="contact" id="contact">
+        <div class="section-head">
+          <h2>Get a quote</h2>
+          <p>
+            Tell us the job. Requests go to Jerca2@hotmail.com. For a faster
+            answer, call (239) 692-3133.
           </p>
         </div>
-        <div class="section__footer-socials">
-          <a href="#">
-            <i class="ri-facebook-box-fill"></i>
-          </a>
-          <a href="https://www.instagram.com/jercasrvcs/">
-            <i class="ri-instagram-fill"></i>
-          </a>
-          <a href="#">
-            <i class="ri-twitter-x-line"></i>
-          </a>
+        <div class="contact__grid">
+          <form id="contact-form" action="https://formsubmit.co/Jerca2@hotmail.com" method="POST">
+            <input type="hidden" name="_subject" value="JERCA quote request" />
+            <input type="hidden" name="_template" value="table" />
+            <input type="hidden" name="_captcha" value="false" />
+            <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off" />
+            <div class="form-group">
+              <label for="name">Name</label>
+              <input
+                type="text"
+                id="name"
+                name="name"
+                autocomplete="name"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                autocomplete="email"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone</label>
+              <input
+                type="tel"
+                id="phone"
+                name="phone"
+                autocomplete="tel"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="service">Service needed</label>
+              <select name="service" id="service" required>
+                <option value="">Select a service</option>
+                <option value="General construction">General construction</option>
+                <option value="Painting">Painting</option>
+                <option value="Pressure cleaning">Pressure cleaning</option>
+                <option value="General cleaning">General cleaning</option>
+                <option value="General woodworking">General woodworking</option>
+                <option value="Hurricane shutters">Hurricane shutters</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea
+                name="message"
+                id="message"
+                rows="5"
+                required
+                placeholder="What needs doing, and when?"
+              ></textarea>
+            </div>
+            <button class="btn btn--gold" type="submit">Send quote request</button>
+            <p class="form-note" id="form-status" role="status"></p>
+          </form>
+          <aside class="contact__aside">
+            <p>
+              <strong>Call</strong><br />
+              <a href="tel:2396923133">(239) 692-3133</a><br />
+              Listed as available 24/7
+            </p>
+            <p>
+              <strong>Email</strong><br />
+              <a href="mailto:Jerca2@hotmail.com">Jerca2@hotmail.com</a>
+            </p>
+            <p>
+              <strong>Ave Maria</strong><br />
+              5412 Cameron Dr<br />
+              Ave Maria, FL
+            </p>
+            <a class="btn btn--line" href="tel:2396923133">Call now</a>
+          </aside>
         </div>
-      </div>
-      <p class="footer">© 2025 Jerca Services. All rights reserved.</p>
-    </footer>
-    <div class="website__creator">
-      <p>
-        website by
-        <span
-          ><a
-            class="website__creator-link"
-            href="https://github.com/JonnyDeev"
-            target="_blank"
-            >JonnyDeev</a
-          ></span
-        >
-      </p>
-    </div>
+      </section>
+    </main>
 
-    <!-- SWIPERJS -->
-    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-    <!-- LightGallery -->
+    <dialog id="modal">
+      <div class="modal-content">
+        <p id="modal-msg">Quote request sent.</p>
+        <button class="btn btn--gold" id="closeModal" type="button">Close</button>
+      </div>
+    </dialog>
+
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <img
+          src="assets/logo_transparent_bg.png"
+          alt=""
+          width="56"
+          height="51"
+        />
+        <p>JERCA Services · Ave Maria, FL · (239) 692-3133</p>
+        <p>
+          <a href="https://www.instagram.com/jercasrvcs/">Instagram</a>
+        </p>
+        <p>© 2026 Jerca Services. All rights reserved.</p>
+      </div>
+    </footer>
+
     <script src="https://cdn.jsdelivr.net/npm/lightgallery@2.7.1/lightgallery.min.js"></script>
-    <!-- LightGallergy Plugins -->
     <script src="https://cdn.jsdelivr.net/npm/lightgallery@2.7.1/plugins/thumbnail/lg-thumbnail.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/lightgallery@2.7.1/plugins/zoom/lg-zoom.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/lightgallery@2.7.1/plugins/video/lg-video.min.js"></script>
-    <!-- ScrollReveal -->
-    <script src="https://unpkg.com/scrollreveal"></script>
-    <script src="./scripts/script.js"></script>
+    <script src="scripts/script.js"></script>
   </body>
 </html>
-
-<!-- TODO: ADD PHONE NUM INPUT IN CONTACT FORM -->

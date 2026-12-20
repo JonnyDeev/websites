@@ -1,169 +1,118 @@
 const menuBtn = document.querySelector("#menu-btn");
-const navLinks = document.querySelector("#nav-links");
-const menuBtnIcon = menuBtn.querySelector("i");
-const contact_btn = document.querySelector("#contact-btn");
+const siteNav = document.querySelector("#site-nav");
 const form = document.querySelector("#contact-form");
 const modal = document.querySelector("#modal");
-const modalMsg = document.querySelector('#modal-msg')
+const modalMsg = document.querySelector("#modal-msg");
 const closeModal = document.querySelector("#closeModal");
-
-// Gallery Filtering
+const formStatus = document.querySelector("#form-status");
 const filterBtns = document.querySelectorAll(".filter-btn");
 const galleryItems = document.querySelectorAll("#gallery a");
+const FORM_ENDPOINT = "https://formsubmit.co/ajax/Jerca2@hotmail.com";
+let galleryInstance = null;
 
-filterBtns.forEach(btn => {
+function initGallery() {
+  if (galleryInstance) {
+    galleryInstance.destroy(true);
+  }
+  galleryInstance = lightGallery(document.getElementById("gallery"), {
+    plugins: [lgVideo, lgZoom, lgThumbnail],
+    speed: 400,
+    download: false,
+    selector: "a:not(.is-hidden)",
+    zoom: true,
+    thumbnail: true,
+  });
+}
+
+function setFilter(filter) {
+  filterBtns.forEach((btn) => {
+    btn.classList.toggle("active", btn.getAttribute("data-filter") === filter);
+  });
+
+  galleryItems.forEach((item) => {
+    const category = item.getAttribute("data-category");
+    const show = filter === "all" || category === filter;
+    item.classList.toggle("is-hidden", !show);
+  });
+
+  initGallery();
+}
+
+filterBtns.forEach((btn) => {
   btn.addEventListener("click", () => {
-    // Remove active class from all buttons
-    filterBtns.forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
-
-    const filter = btn.getAttribute("data-filter");
-
-    galleryItems.forEach(item => {
-      const category = item.getAttribute("data-category");
-      if (filter === "all" || category === filter) {
-        item.style.display = "block";
-      } else {
-        item.style.display = "none";
-      }
-    });
+    setFilter(btn.getAttribute("data-filter"));
   });
 });
 
-function menuBtnHandler() {
+document.querySelectorAll("[data-jump-filter]").forEach((link) => {
+  link.addEventListener("click", () => {
+    setFilter(link.getAttribute("data-jump-filter"));
+  });
+});
 
-  navLinks.classList.toggle("open");
-
-  const isOpen = navLinks.classList.contains("open");
-
-  menuBtnIcon.setAttribute("class", isOpen ? "ri-close-line" : "ri-menu-line");
+function closeMenu() {
+  siteNav.classList.remove("is-open");
+  menuBtn.setAttribute("aria-expanded", "false");
+  menuBtn.textContent = "Menu";
 }
 
-menuBtn.addEventListener("click", menuBtnHandler);
-
-navLinks.addEventListener("click", () => {
-  navLinks.classList.remove("open");
-  menuBtnIcon.setAttribute("class", "ri-menu-line");
+menuBtn.addEventListener("click", () => {
+  const open = siteNav.classList.toggle("is-open");
+  menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  menuBtn.textContent = open ? "Close" : "Menu";
 });
 
-lightGallery(document.getElementById("gallery"), {
-  plugins: [lgVideo, lgZoom, lgThumbnail],
-  speed: 400,
-  download: false,
-  zoom: true,
-  actualSize: true,
-  thumbnail: true,
-});
-
-const swiper = new Swiper(".swiper", {
-  slidesPerView: 1,
-  spaceBetween: 30,
-  loop: true,
-  pagination: {
-    el: ".swiper-pagination",
-    clickable: true,
-  },
-  autoplay: {
-    delay: 4000,
-    disableOnInteraction: false,
-  },
-});
-function scrollToSection(id) {
-  const section = document.getElementById(id);
-  if (section) {
-    section.scrollIntoView({ behavior: "smooth" });
-  }
-}
-
-contact_btn.addEventListener("click", () => {
-  const section = document.querySelector("#contact");
-  if (section) {
-    section.scrollIntoView();
+siteNav.addEventListener("click", (event) => {
+  if (event.target.matches("a")) {
+    closeMenu();
+    menuBtn.textContent = "Menu";
   }
 });
 
-const status = document.getElementById("status");
+initGallery();
 
-form.addEventListener("submit", async (e) => {
-  e.preventDefault(); // prevent redirect
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  formStatus.textContent = "Sending…";
 
   const formData = new FormData(form);
 
   try {
-    const response = await fetch("https://formsubmit.co/jonnyp.dev@gmail.com", {
+    const response = await fetch(FORM_ENDPOINT, {
       method: "POST",
+      headers: { Accept: "application/json" },
       body: formData,
     });
+    const result = await response.json().catch(() => ({}));
 
     if (response.ok) {
-      modalMsg.innerText = "✅ Message sent successfully!";
+      modalMsg.textContent = "Quote request sent. We will reply by email or phone.";
       form.reset();
-      modal.showModal()
+      formStatus.textContent = "";
+      modal.showModal();
     } else {
-      modalMsg.innerText = "❌ There was an error sending your message.";
-      modal.showModal()
+      const message =
+        result.message ||
+        "The request did not send. Call (239) 692-3133 or email Jerca2@hotmail.com.";
+      formStatus.textContent = message;
+      modalMsg.textContent = message;
+      modal.showModal();
     }
   } catch (error) {
-    modalMsg.innerText = "❌ Network error.";
-    modal.showModal()
+    const message =
+      "Network error. Call (239) 692-3133 or email Jerca2@hotmail.com.";
+    formStatus.textContent = message;
+    modalMsg.textContent = message;
+    modal.showModal();
   }
 });
 
-// form.addEventListener("submit", async (e) => {
-//   e.preventDefault();
-//   console.log("test");
-//   const formData = new FormData(e.target);
-//   const data = Object.fromEntries(formData.entries());
-
-//   const res = await fetch("https://jerca-backend.onrender.com/contact", {
-//     method: "POST",
-//     headers: { "Content-Type": "application/json" },
-//     body: JSON.stringify(data),
-//   });
-
-//   const result = await res.json();
-//   form.reset();
-//   modal.showModal();
-// });
-
 closeModal.addEventListener("click", () => {
-  console.log("test");
   modal.close();
 });
-const scrollRevealOption = {
-  distance: "50px",
-  origin: "bottom",
-  duration: 1000,
-};
 
-ScrollReveal().reveal(".section__hero-content", {
-  ...scrollRevealOption,
-  delay: 300,
-});
-
-ScrollReveal().reveal(".section__services-header", {
-  ...scrollRevealOption,
-  delay: 300,
-});
-ScrollReveal().reveal(".section__projects-header", {
-  ...scrollRevealOption,
-  delay: 300,
-});
-ScrollReveal().reveal(".section__projects-gallery", {
-  ...scrollRevealOption,
-  interval: 300,
-});
-ScrollReveal().reveal(".section__testimonials-header", {
-  ...scrollRevealOption,
-  delay: 300,
-});
-ScrollReveal().reveal(".section__contact-header", {
-  ...scrollRevealOption,
-  delay: 300,
-});
-
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && modal.open) {
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && modal.open) {
     modal.close();
   }
 });
