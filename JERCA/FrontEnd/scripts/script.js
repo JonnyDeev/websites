@@ -2,32 +2,44 @@ const SERVICES = [
   {
     title: "General Construction",
     icon: "hammer",
-    desc: "From minor repairs to major renovations, we handle all aspects of general construction with precision and care.",
+    image: "assets/2025_projects/outdoor_kitchen_redesign.jpg",
+    alt: "Outdoor kitchen with navy cabinets, stone tile, and a stainless grill",
+    desc: "Patios, driveways, outdoor kitchens, and other home repairs and improvements.",
   },
   {
     title: "Painting",
     icon: "paintbrush",
-    desc: "Transform your space with our professional painting services. Interior or exterior, we deliver flawless results.",
+    image: "assets/modern_kitchen2.jpg",
+    alt: "Finished kitchen with painted walls, cabinets, and stone-look flooring",
+    desc: "Interior painting and finish work for rooms such as kitchens and bathrooms.",
   },
   {
     title: "Pressure Cleaning",
     icon: "droplets",
-    desc: "Restore the beauty of your surfaces with our thorough pressure cleaning services for driveways, decks, and more.",
+    image: "assets/2025_projects/roof_pressure_cleaning2.jpg",
+    alt: "Barrel tile roof in Ave Maria, shown half cleaned",
+    desc: "Roof and exterior surface cleaning, including barrel tile roofs.",
   },
   {
     title: "General Cleaning",
     icon: "sparkles",
-    desc: "Our general cleaning services ensure that your property is spotless using eco-friendly products and methods.",
+    image: "",
+    alt: "",
+    desc: "Cleaning for homes and outdoor living areas.",
   },
   {
     title: "General Woodworking",
     icon: "ruler",
-    desc: "Discover craftsmanship and creativity with our expert woodworking services. Transforming ideas into beautiful, lasting pieces for your home or project.",
+    image: "assets/2025_projects/interiror_shelving.jpg",
+    alt: "Custom media wall with lit shelves, a television niche, and a fireplace",
+    desc: "Shelving, media walls, and other interior woodwork.",
   },
   {
     title: "Hurricane Shutters Installation",
     icon: "shield",
-    desc: "Protect your home from the elements with our professional installation and maintenance of hurricane shutters, ensuring safety and peace of mind.",
+    image: "",
+    alt: "",
+    desc: "Hurricane shutter installation for homes in Ave Maria.",
   },
 ];
 
@@ -212,31 +224,44 @@ function selectServiceAndScroll(serviceName) {
   const sel = document.getElementById("service");
   if (sel) sel.value = serviceName;
   document.getElementById("contact").scrollIntoView({ behavior: "smooth", block: "start" });
-  setTimeout(() => document.getElementById("full-name")?.focus(), 450);
+  setTimeout(() => document.getElementById("full-name")?.focus({ preventScroll: true }), 450);
 }
 
 function renderServices() {
   const grid = document.getElementById("services-grid");
-  grid.innerHTML = SERVICES.map(
-    (s) => `
-        <article class="card-lift flex flex-col h-full rounded-2xl bg-white border border-slate-200 p-6 sm:p-7 shadow-sm">
-          <div class="inline-flex h-13 w-13 p-3.5 items-center justify-center rounded-xl bg-amber-tint text-amberbrand mb-5 self-start">
-            <i data-lucide="${s.icon}" class="w-6 h-6"></i>
+  grid.innerHTML = SERVICES.map((s) => {
+    const media = s.image
+      ? `<img src="${s.image}" alt="${s.alt}" class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]" loading="lazy" />`
+      : `<div class="flex h-full w-full flex-col items-center justify-center gap-3 bg-navy blueprint-grid">
+            <img src="assets/logo-house-white.png" alt="" class="h-16 w-auto" />
+            <span class="text-[11px] font-semibold uppercase tracking-[0.16em] text-amberbrand">Ave Maria, FL</span>
+          </div>`;
+
+    return `
+        <article class="group flex flex-col h-full overflow-hidden rounded-2xl bg-slatebg border border-slate-200/90 shadow-sm">
+          <div class="relative aspect-[16/10] overflow-hidden bg-navy">
+            ${media}
+            <div class="absolute left-4 top-4 inline-flex h-10 w-10 items-center justify-center rounded-lg bg-navy/85 text-amberbrand shadow-sm">
+              <i data-lucide="${s.icon}" class="w-5 h-5"></i>
+            </div>
           </div>
-          <h3 class="font-display font-bold text-xl text-navy">${s.title}</h3>
-          <p class="mt-2.5 text-sm leading-relaxed text-mutedslate flex-1">${s.desc}</p>
-          <button type="button" data-service-cta="${s.title}"
-            class="mt-6 inline-flex items-center gap-1.5 text-sm font-bold text-navy hover:text-amberbrand-hover transition self-start">
-            <span>Request this service</span>
-            <i data-lucide="arrow-right" class="w-4 h-4 text-amberbrand"></i>
-          </button>
+          <div class="flex flex-1 flex-col p-5 sm:p-6">
+            <h3 class="font-display font-bold text-xl text-navy">${s.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-mutedslate flex-1">${s.desc}</p>
+            <button type="button" data-service-cta="${s.title}"
+              class="mt-4 inline-flex min-h-11 items-center gap-1.5 py-2 text-sm font-bold text-navy hover:text-amberbrand-hover transition self-start">
+              <span>Request this service</span>
+              <i data-lucide="arrow-right" class="w-4 h-4 text-amberbrand"></i>
+            </button>
+          </div>
         </article>
-      `
-  ).join("");
+      `;
+  }).join("");
 
   grid.querySelectorAll("[data-service-cta]").forEach((btn) => {
     btn.addEventListener("click", () => selectServiceAndScroll(btn.dataset.serviceCta));
   });
+  lucide.createIcons();
 }
 
 function renderFilters() {

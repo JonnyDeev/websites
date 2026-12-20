@@ -55,3 +55,7 @@ h3,
   object-fit: cover;
   display: block;
 }
+
+#services-grid img {
+  display: block;
+}
