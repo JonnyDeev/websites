@@ -23,8 +23,8 @@ const SERVICES = [
   {
     title: "General Cleaning",
     icon: "sparkles",
-    image: "",
-    alt: "",
+    image: "assets/exterior-house.jpg",
+    alt: "House exterior with a clean driveway, lawn, and landscaping",
     desc: "Cleaning for homes and outdoor living areas.",
   },
   {
@@ -37,13 +37,40 @@ const SERVICES = [
   {
     title: "Hurricane Shutters Installation",
     icon: "shield",
-    image: "",
-    alt: "",
+    image: "assets/shutters-patio.jpg",
+    alt: "Closed metal hurricane shutters covering a patio opening",
     desc: "Hurricane shutter installation for homes in Ave Maria.",
   },
 ];
 
 const PROJECTS = [
+  {
+    title: "House Exterior",
+    category: "Cleaning",
+    service: "General Cleaning",
+    image: "assets/exterior-house.jpg",
+    desc: "Front of a house with a tile roof, driveway, lawn, and landscaping.",
+    badge: "Exterior",
+    place: "",
+  },
+  {
+    title: "Patio Hurricane Shutters",
+    category: "Shutters",
+    service: "Hurricane Shutters Installation",
+    image: "assets/shutters-patio.jpg",
+    desc: "Closed metal hurricane shutters covering a patio opening.",
+    badge: "Shutters",
+    place: "",
+  },
+  {
+    title: "Accordion Shutters at Windows",
+    category: "Shutters",
+    service: "Hurricane Shutters Installation",
+    image: "assets/shutters-windows.jpg",
+    desc: "Accordion shutter housings beside the front windows of a house.",
+    badge: "Shutters",
+    place: "",
+  },
   {
     title: "Patio Redesign",
     category: "Construction",
@@ -265,13 +292,14 @@ function renderServices() {
 }
 
 function renderFilters() {
-  const categories = ["All", "Construction", "Woodworking", "Painting", "Cleaning"];
+  const categories = ["All", "Construction", "Woodworking", "Painting", "Cleaning", "Shutters"];
   const counts = {
     All: PROJECTS.length,
     Construction: PROJECTS.filter((p) => p.category === "Construction").length,
     Woodworking: PROJECTS.filter((p) => p.category === "Woodworking").length,
     Painting: PROJECTS.filter((p) => p.category === "Painting").length,
     Cleaning: PROJECTS.filter((p) => p.category === "Cleaning").length,
+    Shutters: PROJECTS.filter((p) => p.category === "Shutters").length,
   };
   const container = document.getElementById("project-filters");
   container.innerHTML = categories
@@ -307,28 +335,35 @@ function renderProjects() {
 
   grid.innerHTML = filteredProjectsList
     .map(
-      (p, idx) => `
+      (p, idx) => {
+        const place = p.place === undefined ? "Ave Maria, FL" : p.place;
+        const alt = place ? `${p.title} in ${place}` : p.title;
+        const placeLine = place
+          ? `<p class="text-xs text-mutedslate mt-1 flex items-center gap-1">
+              <i data-lucide="map-pin" class="w-3.5 h-3.5 text-amberbrand"></i>
+              ${place}
+            </p>`
+          : "";
+        return `
         <button type="button" data-project-idx="${idx}"
           class="card-lift group text-left rounded-2xl bg-white border border-slate-200 overflow-hidden shadow-sm flex flex-col h-full focus:outline-none focus:ring-2 focus:ring-amberbrand">
           <div class="relative aspect-[16/10] w-full overflow-hidden bg-navy">
-            <img src="${p.image}" alt="${p.title} in Ave Maria, FL" class="project-photo" />
+            <img src="${p.image}" alt="${alt}" class="project-photo" />
             <span class="absolute top-3 left-3 rounded-full bg-white/95 text-navy text-[11px] font-bold px-2.5 py-0.5 shadow-sm">
               ${p.category}
             </span>
           </div>
           <div class="p-4 flex flex-col flex-1">
             <h3 class="font-display font-bold text-base text-navy group-hover:text-amberbrand-hover transition">${p.title}</h3>
-            <p class="text-xs text-mutedslate mt-1 flex items-center gap-1">
-              <i data-lucide="map-pin" class="w-3.5 h-3.5 text-amberbrand"></i>
-              Ave Maria, FL
-            </p>
+            ${placeLine}
             <div class="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-navy/80">
               <span>${p.badge}</span>
               <span class="text-amberbrand-hover inline-flex items-center gap-1">View <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i></span>
             </div>
           </div>
         </button>
-      `
+      `;
+      }
     )
     .join("");
 
@@ -342,12 +377,13 @@ function openLightbox(idx) {
   activeLightboxIndex = idx;
   const item = filteredProjectsList[activeLightboxIndex];
   if (!item) return;
-  document.getElementById("lightbox-category").textContent = `${item.category} · Ave Maria, FL`;
+  const place = item.place === undefined ? "Ave Maria, FL" : item.place;
+  document.getElementById("lightbox-category").textContent = place ? `${item.category} · ${place}` : item.category;
   document.getElementById("lightbox-title").textContent = item.title;
   document.getElementById("lightbox-desc").textContent = item.desc;
   document.getElementById("lightbox-visual").innerHTML = `
         <div class="relative rounded-xl overflow-hidden bg-navy border border-slate-200">
-          <img src="${item.image}" alt="${item.title} in Ave Maria, FL" class="w-full max-h-[60vh] object-contain bg-navy" />
+          <img src="${item.image}" alt="${place ? `${item.title} in ${place}` : item.title}" class="w-full max-h-[60vh] object-contain bg-navy" />
         </div>
       `;
   document.getElementById("lightbox-modal").classList.remove("hidden");
