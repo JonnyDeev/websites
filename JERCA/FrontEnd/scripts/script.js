@@ -104,14 +104,6 @@ const PROJECTS = [
     badge: "Renovation",
   },
   {
-    title: "Patio Floor Restoring",
-    category: "Construction",
-    service: "General Construction",
-    image: "assets/2025_projects/patio_floor_restoring.jpg",
-    desc: "Covered patio floor restored to a clean, even finish for everyday outdoor use.",
-    badge: "Patio Work",
-  },
-  {
     title: "Outdoor Kitchen Redesign",
     category: "Construction",
     service: "General Construction",
