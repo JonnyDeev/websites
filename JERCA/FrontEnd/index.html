@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,444 +7,466 @@
       name="google-site-verification"
       content="_wIuMIPYLJgJSUkKb9QlhiL7dWjGytnLThBWuJZzyec"
     />
-    <link
-      href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css"
-      rel="stylesheet"
+    <meta
+      name="description"
+      content="Jerca Services provides home repairs and improvements in Ave Maria, FL, including construction, painting, pressure cleaning, cleaning, woodworking, and hurricane shutters. Call (239) 692-3133 or request a quote."
     />
+    <title>Jerca Services | Home Repairs &amp; Improvements in Ave Maria, FL</title>
+    <link rel="icon" href="assets/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/icon?family=Material+Icons"
+      href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Poppins:wght@600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/lightgallery@2.7.1/css/lightgallery-bundle.min.css"
-    />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              navy: "#0F172A",
+              "navy-light": "#1E293B",
+              amberbrand: "#F59E0B",
+              "amberbrand-hover": "#D97706",
+              "amber-tint": "rgba(239, 182, 15, 0.10)",
+              slatebg: "#F8FAFC",
+              bodybg: "#F5F5F5",
+              navlink: "#E2E8F0",
+              mutedslate: "#64748B",
+              headingdark: "#171717",
+            },
+            fontFamily: {
+              display: ["Poppins", "system-ui", "-apple-system", "sans-serif"],
+              sans: ["Lato", "system-ui", "-apple-system", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
     <link rel="stylesheet" href="styles/styles.css" />
-    <link rel="stylesheet" href="styles/gallery_filters.css" />
-    <!-- <link rel="stylesheet" href="styles/test.css" /> -->
-    <meta
-      name="description"
-      content="Jerca Services offers professional home services including construction, cleaning, and more."
-    />
-
-    <title>Jerca Services</title>
   </head>
-  <body>
-    <!-- NAVIGATION -->
-    <nav>
-      <div class="nav__header">
-        <div class="nav__logo">
-          <a href="#" class="logo">
+  <body class="antialiased selection:bg-amberbrand/25 selection:text-navy">
+    <header class="sticky top-0 z-40 bg-navy/95 backdrop-blur border-b border-white/10 shadow-sm">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between gap-4 py-3">
+          <a href="#top" aria-label="Jerca Services Home" class="flex items-center gap-3 group shrink-0">
             <img
-              src="assets/logo_transparent_bg.png"
-              alt="logo"
-              class="logo__image"
+              src="assets/logo-house-white.png"
+              alt=""
+              width="36"
+              height="40"
+              class="h-10 w-auto"
             />
+            <div class="leading-tight">
+              <span class="font-display font-bold text-lg sm:text-xl text-white tracking-tight block group-hover:text-amberbrand transition">Jerca Services</span>
+              <span class="text-[11px] uppercase tracking-[0.14em] text-navlink/75 hidden sm:block">Ave Maria, FL</span>
+            </div>
           </a>
-        </div>
-        <ul class="nav__links" id="nav-links">
-          <li><a href="#">Home</a></li>
-          <li><a href="#services">Services</a></li>
-          <li><a href="#projects">Our Work</a></li>
-          <li><a href="#testimonials">Testimonials</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-        <span class="logo">Jerca Services</span>
-        <div class="nav__menu__btn" id="menu-btn">
-          <i class="ri-menu-line"></i>
+
+          <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-7 text-sm font-medium text-navlink">
+            <a href="#services" class="hover:text-amberbrand transition py-1">Services</a>
+            <a href="#projects" class="hover:text-amberbrand transition py-1">Our Work</a>
+            <a href="#contact" class="hover:text-amberbrand transition py-1">Contact</a>
+          </nav>
+
+          <div class="hidden lg:flex items-center gap-3 shrink-0">
+            <a href="tel:2396923133" class="inline-flex items-center gap-2 text-sm font-semibold text-white hover:text-amberbrand transition px-2.5 py-2">
+              <i data-lucide="phone" class="w-4 h-4 text-amberbrand"></i>
+              <span>(239) 692-3133</span>
+            </a>
+            <a href="#contact" class="inline-flex items-center gap-1.5 rounded-lg bg-amberbrand hover:bg-amberbrand-hover text-navy font-bold text-sm px-4 py-2.5 shadow-sm transition">
+              <span>Get a Quote</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+          </div>
+
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            class="md:hidden inline-flex items-center justify-center p-2 rounded-lg text-white hover:bg-white/10 transition"
+          >
+            <i data-lucide="menu" class="w-6 h-6"></i>
+          </button>
         </div>
       </div>
-    </nav>
-    <!-- HERO SECTION -->
-    <section class="section__container section__hero">
-      <div class="section__content">
-        <div class="section__hero-image">
-          <img src="assets/hero_image.webp" alt="hero_image" />
+
+      <div id="mobile-menu" class="hidden md:hidden border-t border-white/10 bg-navy px-4 pb-5 pt-3 space-y-2">
+        <a href="#services" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-navlink hover:text-white hover:bg-white/10 font-medium">Services</a>
+        <a href="#projects" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-navlink hover:text-white hover:bg-white/10 font-medium">Our Work</a>
+        <a href="#contact" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-navlink hover:text-white hover:bg-white/10 font-medium">Contact</a>
+        <div class="pt-3 border-t border-white/10 flex flex-col gap-2">
+          <a href="tel:2396923133" class="inline-flex items-center justify-center gap-2 rounded-lg border border-white/20 text-white font-semibold py-2.5 px-4">
+            <i data-lucide="phone" class="w-4 h-4 text-amberbrand"></i>
+            Call (239) 692-3133
+          </a>
+          <a href="#contact" class="mobile-nav-link inline-flex items-center justify-center gap-2 rounded-lg bg-amberbrand text-navy font-bold py-2.5 px-4">
+            Get a Free Quote
+          </a>
         </div>
-        <div class="section__hero-content">
-          <h4>Professional <span>work</span></h4>
-          <p>
-            Professional home repairs and improvements with over 15 years of
-            experience. No job too big or small - we fix it all!
-          </p>
-          <div class="cta-container">
-            <button class="section__hero-btn" id="contact-btn">
-              Get a Quote
-            </button>
-            <a href="tel:2396923133" class="call-btn">
-              <i class="ri-phone-line"></i>Call us now: (239)-692-3133
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="relative bg-navy blueprint-grid overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-br from-[#0F172A] via-[#0F172A]/95 to-[#1E293B] pointer-events-none"></div>
+        <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-amberbrand/10 blur-3xl pointer-events-none"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
+          <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <div class="lg:col-span-7">
+              <div class="inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/15 px-3.5 py-1.5 text-xs font-semibold text-navlink mb-6">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-amberbrand"></i>
+                <span>Serving Homeowners &amp; Properties in Ave Maria, FL</span>
+              </div>
+
+              <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[56px] leading-[1.12] tracking-tight text-white">
+                Professional <span class="text-amberbrand">work</span> built to protect &amp; elevate your home.
+              </h1>
+
+              <p class="mt-5 text-base sm:text-lg text-navlink/90 max-w-2xl leading-relaxed">
+                Professional home repairs and improvements with over 15 years of experience. From general construction and woodworking to pressure cleaning and hurricane shutters — no job too big or small, we fix it all.
+              </p>
+
+              <div class="mt-8 flex flex-col sm:flex-row sm:items-center gap-3.5">
+                <a href="#contact" class="inline-flex items-center justify-center gap-2 rounded-xl bg-amberbrand hover:bg-amberbrand-hover text-navy font-bold text-base px-6 py-3.5 shadow-lg shadow-amberbrand/20 transition">
+                  <span>Get a Quote</span>
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+                <a href="tel:2396923133" class="inline-flex items-center justify-center gap-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold text-base px-6 py-3.5 transition">
+                  <i data-lucide="phone-call" class="w-4 h-4 text-amberbrand"></i>
+                  <span>Call (239) 692-3133</span>
+                </a>
+              </div>
+
+              <div class="mt-10 pt-7 border-t border-white/10 grid grid-cols-2 sm:grid-cols-4 gap-5">
+                <div>
+                  <p class="font-display font-bold text-xl text-amberbrand">15+ Years</p>
+                  <p class="text-xs text-navlink/80 mt-0.5">Hands-on experience</p>
+                </div>
+                <div>
+                  <p class="font-display font-bold text-xl text-white">6 Services</p>
+                  <p class="text-xs text-navlink/80 mt-0.5">Full home care</p>
+                </div>
+                <div>
+                  <p class="font-display font-bold text-xl text-white">24/7</p>
+                  <p class="text-xs text-navlink/80 mt-0.5">Phone availability</p>
+                </div>
+                <div>
+                  <p class="font-display font-bold text-xl text-white">24 Hours</p>
+                  <p class="text-xs text-navlink/80 mt-0.5">Email quote reply</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5">
+              <div class="rounded-2xl bg-navy-light/90 border border-white/15 p-5 sm:p-6 shadow-2xl">
+                <div class="flex items-center justify-between gap-3 mb-4">
+                  <span class="text-xs font-semibold uppercase tracking-[0.14em] text-amberbrand">Core Specialties</span>
+                  <span class="inline-flex items-center gap-1 rounded-full bg-amberbrand/15 text-amberbrand text-xs font-semibold px-2.5 py-0.5">
+                    <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+                    Ave Maria, FL
+                  </span>
+                </div>
+
+                <div class="rounded-xl bg-navy border border-white/10 overflow-hidden mb-5">
+                  <svg viewBox="0 0 420 200" class="w-full h-auto block" role="img" aria-label="Illustrated blueprint of residential home repair and hurricane shutter protection">
+                    <defs>
+                      <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#0F172A" />
+                        <stop offset="100%" stop-color="#1E293B" />
+                      </linearGradient>
+                    </defs>
+                    <rect width="420" height="200" fill="url(#skyGrad)" />
+                    <circle cx="348" cy="48" r="24" fill="#F59E0B" fill-opacity="0.18" />
+                    <circle cx="348" cy="48" r="14" fill="#F59E0B" fill-opacity="0.85" />
+                    <rect x="0" y="160" width="420" height="40" fill="#0B1120" />
+                    <line x1="0" y1="160" x2="420" y2="160" stroke="#F59E0B" stroke-opacity="0.45" stroke-width="1.5" />
+                    <path d="M168 160L148 200M210 160L210 200M252 160L272 200" stroke="#E2E8F0" stroke-opacity="0.18" stroke-width="1" />
+                    <rect x="78" y="96" width="264" height="64" fill="#1E293B" stroke="#E2E8F0" stroke-opacity="0.4" stroke-width="1.5" />
+                    <polygon points="58,98 210,38 362,98" fill="#0F172A" stroke="#F59E0B" stroke-width="2.5" stroke-linejoin="round" />
+                    <line x1="210" y1="38" x2="210" y2="96" stroke="#E2E8F0" stroke-opacity="0.12" stroke-width="1" stroke-dasharray="4 4" />
+                    <rect x="192" y="116" width="36" height="44" rx="2" fill="#0F172A" stroke="#F59E0B" stroke-width="1.5" />
+                    <circle cx="220" cy="139" r="2" fill="#F59E0B" />
+                    <rect x="108" y="114" width="52" height="30" rx="2" fill="#0F172A" stroke="#E2E8F0" stroke-opacity="0.6" stroke-width="1.5" />
+                    <line x1="108" y1="122" x2="160" y2="122" stroke="#F59E0B" stroke-opacity="0.65" stroke-width="1" />
+                    <line x1="108" y1="130" x2="160" y2="130" stroke="#F59E0B" stroke-opacity="0.65" stroke-width="1" />
+                    <line x1="108" y1="138" x2="160" y2="138" stroke="#F59E0B" stroke-opacity="0.65" stroke-width="1" />
+                    <rect x="260" y="114" width="52" height="30" rx="2" fill="#0F172A" stroke="#E2E8F0" stroke-opacity="0.6" stroke-width="1.5" />
+                    <line x1="260" y1="122" x2="312" y2="122" stroke="#F59E0B" stroke-opacity="0.65" stroke-width="1" />
+                    <line x1="260" y1="130" x2="312" y2="130" stroke="#F59E0B" stroke-opacity="0.65" stroke-width="1" />
+                    <line x1="260" y1="138" x2="312" y2="138" stroke="#F59E0B" stroke-opacity="0.65" stroke-width="1" />
+                    <path d="M46 160C44 134 48 118 52 104" stroke="#64748B" stroke-width="3" stroke-linecap="round" />
+                    <path d="M52 104C38 100 28 106 24 114M52 104C40 94 34 86 38 78M52 104C62 96 72 98 78 106M52 104C66 108 72 116 74 124" stroke="#E2E8F0" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round" />
+                    <text x="16" y="24" fill="#E2E8F0" fill-opacity="0.7" font-family="Lato, sans-serif" font-size="10" letter-spacing="1.4">CONSTRUCTION · WOODWORK · SHUTTERS</text>
+                  </svg>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2.5 text-sm">
+                  <button type="button" data-quick-service="General Construction" class="flex items-center gap-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 px-3 py-2.5 text-left text-white transition">
+                    <i data-lucide="hammer" class="w-4 h-4 text-amberbrand shrink-0"></i>
+                    <span class="truncate">Construction</span>
+                  </button>
+                  <button type="button" data-quick-service="General Woodworking" class="flex items-center gap-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 px-3 py-2.5 text-left text-white transition">
+                    <i data-lucide="ruler" class="w-4 h-4 text-amberbrand shrink-0"></i>
+                    <span class="truncate">Woodworking</span>
+                  </button>
+                  <button type="button" data-quick-service="Pressure Cleaning" class="flex items-center gap-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 px-3 py-2.5 text-left text-white transition">
+                    <i data-lucide="droplets" class="w-4 h-4 text-amberbrand shrink-0"></i>
+                    <span class="truncate">Pressure Cleaning</span>
+                  </button>
+                  <button type="button" data-quick-service="Hurricane Shutters Installation" class="flex items-center gap-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 px-3 py-2.5 text-left text-white transition">
+                    <i data-lucide="shield" class="w-4 h-4 text-amberbrand shrink-0"></i>
+                    <span class="truncate">Hurricane Shutters</span>
+                  </button>
+                </div>
+
+                <p class="mt-4 text-xs text-navlink/70 text-center">Click any specialty above to jump to the quote form with it pre-selected.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="services" class="bg-white py-16 sm:py-20 lg:py-24 border-y border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+            <div class="max-w-2xl">
+              <p class="text-xs font-bold uppercase tracking-[0.16em] text-amberbrand mb-2">What We Do</p>
+              <h2 class="font-display font-bold text-3xl sm:text-4xl text-headingdark section-underline">
+                Home services in Ave Maria, FL
+              </h2>
+              <p class="mt-4 text-base text-mutedslate max-w-xl">
+                Construction, painting, cleaning, woodworking, and hurricane shutters for houses in Ave Maria.
+              </p>
+            </div>
+            <a href="#contact" class="inline-flex items-center justify-center gap-2 self-start lg:self-auto rounded-xl bg-navy hover:bg-navy-light text-white font-bold text-sm px-5 py-3 transition">
+              <span>Request a quote</span>
+              <i data-lucide="arrow-right" class="w-4 h-4 text-amberbrand"></i>
+            </a>
+          </div>
+          <div id="services-grid" class="mt-12 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 lg:gap-6"></div>
+        </div>
+      </section>
+
+      <section id="projects" class="bg-white py-16 sm:py-20 lg:py-24 border-y border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+            <div class="max-w-xl">
+              <p class="text-xs font-bold uppercase tracking-[0.16em] text-amberbrand mb-2">Portfolio</p>
+              <h2 class="font-display font-bold text-3xl sm:text-4xl text-headingdark section-underline">
+                Recent Projects
+              </h2>
+              <p class="mt-4 text-base text-mutedslate">
+                Select any project card to inspect details.
+              </p>
+            </div>
+            <div id="project-filters" role="tablist" aria-label="Filter recent projects" class="flex flex-wrap gap-2"></div>
+          </div>
+          <div id="projects-grid" class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+        </div>
+      </section>
+
+      <section id="contact" class="bg-white py-16 sm:py-20 lg:py-24 border-t border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="max-w-2xl mb-10">
+            <p class="text-xs font-bold uppercase tracking-[0.16em] text-amberbrand mb-2">Get In Touch</p>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl text-headingdark section-underline">
+              Contact Us
+            </h2>
+            <p class="mt-4 text-base text-mutedslate">
+              Have a question or need a quote? Send us your project details and we'll respond within 24 hours.
+            </p>
+          </div>
+
+          <div class="grid lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-7 rounded-2xl bg-slatebg border border-slate-200 p-6 sm:p-8 shadow-sm">
+              <form id="quote-form" action="https://formsubmit.co/Jerca2@hotmail.com" method="POST" novalidate class="space-y-5">
+                <input type="hidden" name="_subject" value="Jerca Services quote request" />
+                <input type="hidden" name="_template" value="table" />
+                <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off" />
+                <div class="grid sm:grid-cols-2 gap-5">
+                  <div>
+                    <label for="full-name" class="block text-sm font-bold text-navy mb-1.5">Full Name <span class="text-amberbrand-hover">*</span></label>
+                    <input id="full-name" name="name" type="text" required placeholder="Your full name" autocomplete="name"
+                      class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-headingdark placeholder:text-mutedslate/70 focus:outline-none focus:ring-2 focus:ring-amberbrand focus:border-amberbrand transition" />
+                    <p id="err-name" class="hidden text-xs text-red-600 mt-1">Please enter your name.</p>
+                  </div>
+                  <div>
+                    <label for="email" class="block text-sm font-bold text-navy mb-1.5">Email Address <span class="text-amberbrand-hover">*</span></label>
+                    <input id="email" name="email" type="email" required placeholder="you@example.com" autocomplete="email"
+                      class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-headingdark placeholder:text-mutedslate/70 focus:outline-none focus:ring-2 focus:ring-amberbrand focus:border-amberbrand transition" />
+                    <p id="err-email" class="hidden text-xs text-red-600 mt-1">Please enter a valid email address.</p>
+                  </div>
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-5">
+                  <div>
+                    <label for="phone" class="block text-sm font-bold text-navy mb-1.5">Phone Number <span class="text-mutedslate font-normal">(optional)</span></label>
+                    <input id="phone" name="phone" type="tel" placeholder="(239) 555-0199" autocomplete="tel"
+                      class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-headingdark placeholder:text-mutedslate/70 focus:outline-none focus:ring-2 focus:ring-amberbrand focus:border-amberbrand transition" />
+                  </div>
+                  <div>
+                    <label for="service" class="block text-sm font-bold text-navy mb-1.5">Service Needed <span class="text-amberbrand-hover">*</span></label>
+                    <select id="service" name="service" required
+                      class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-headingdark focus:outline-none focus:ring-2 focus:ring-amberbrand focus:border-amberbrand transition">
+                      <option value="">Select a service</option>
+                      <option value="General Construction">General Construction</option>
+                      <option value="Painting">Painting</option>
+                      <option value="Pressure Cleaning">Pressure Cleaning</option>
+                      <option value="General Cleaning">General Cleaning</option>
+                      <option value="General Woodworking">General Woodworking</option>
+                      <option value="Hurricane Shutters Installation">Hurricane Shutters Installation</option>
+                    </select>
+                    <p id="err-service" class="hidden text-xs text-red-600 mt-1">Please choose a service.</p>
+                  </div>
+                </div>
+
+                <div>
+                  <label for="message" class="block text-sm font-bold text-navy mb-1.5">Project Details <span class="text-amberbrand-hover">*</span></label>
+                  <textarea id="message" name="message" rows="4" required placeholder="Tell us about your project, timeline, and property location..."
+                    class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-headingdark placeholder:text-mutedslate/70 focus:outline-none focus:ring-2 focus:ring-amberbrand focus:border-amberbrand transition resize-y"></textarea>
+                  <p id="err-message" class="hidden text-xs text-red-600 mt-1">Please share a brief description of your project.</p>
+                </div>
+
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-1">
+                  <button type="submit" class="inline-flex items-center justify-center gap-2 rounded-xl bg-amberbrand hover:bg-amberbrand-hover text-navy font-bold text-sm px-6 py-3.5 shadow-sm transition">
+                    <i data-lucide="send" class="w-4 h-4"></i>
+                    <span>Send Message</span>
+                  </button>
+                  <p class="text-xs text-mutedslate">Quote requests go to Jerca2@hotmail.com.</p>
+                </div>
+                <p id="form-status" class="text-sm text-mutedslate" role="status"></p>
+              </form>
+            </div>
+
+            <div class="lg:col-span-5 rounded-2xl bg-navy text-white p-6 sm:p-8 shadow-lg space-y-6">
+              <div>
+                <h3 class="font-display font-bold text-xl text-white">Direct Contact</h3>
+                <p class="text-sm text-navlink/80 mt-1">Reach our team directly for urgent repairs or project estimates.</p>
+              </div>
+
+              <div class="space-y-4">
+                <a href="tel:2396923133" class="flex items-start gap-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 p-4 transition">
+                  <span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-amberbrand/15 text-amberbrand">
+                    <i data-lucide="phone" class="w-5 h-5"></i>
+                  </span>
+                  <div>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-navlink/70">Phone</p>
+                    <p class="text-base font-bold text-white mt-0.5">(239) 692-3133</p>
+                    <p class="text-xs text-amberbrand mt-0.5">Available 24/7</p>
+                  </div>
+                </a>
+
+                <a href="mailto:Jerca2@hotmail.com" class="flex items-start gap-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 p-4 transition">
+                  <span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-amberbrand/15 text-amberbrand">
+                    <i data-lucide="mail" class="w-5 h-5"></i>
+                  </span>
+                  <div>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-navlink/70">Email</p>
+                    <p class="text-base font-bold text-white mt-0.5 break-all">Jerca2@hotmail.com</p>
+                    <p class="text-xs text-navlink/75 mt-0.5">Response within 24 hours</p>
+                  </div>
+                </a>
+
+                <div class="flex items-start gap-4 rounded-xl bg-white/5 border border-white/10 p-4">
+                  <span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-amberbrand/15 text-amberbrand">
+                    <i data-lucide="map-pin" class="w-5 h-5"></i>
+                  </span>
+                  <div>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-navlink/70">Location</p>
+                    <p class="text-base font-bold text-white mt-0.5">5412 Cameron Dr</p>
+                    <p class="text-xs text-navlink/75 mt-0.5">Ave Maria, FL</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-4 border-t border-white/10 flex items-center justify-between gap-3">
+                <span class="text-xs text-navlink/75">Follow recent work</span>
+                <a href="https://www.instagram.com/jercasrvcs/" target="_blank" rel="noopener noreferrer" aria-label="Jerca Services on Instagram"
+                  class="inline-flex items-center gap-2 rounded-lg bg-white/10 hover:bg-amberbrand hover:text-navy px-3 py-2 text-xs font-bold text-white transition">
+                  <i data-lucide="instagram" class="w-4 h-4"></i>
+                  <span>@jercasrvcs</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bg-navy text-navlink border-t border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-8 pb-8 border-b border-white/10">
+          <div>
+            <span class="font-display font-bold text-2xl text-white tracking-tight">Jerca <span class="text-amberbrand">Services</span></span>
+            <p class="text-sm text-navlink/80 mt-2 max-w-md">
+              Your trusted partner in construction, woodworking, pressure cleaning, painting, cleaning, and hurricane shutter installation in Ave Maria, FL.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-5 text-sm">
+            <a href="#services" class="hover:text-amberbrand transition">Services</a>
+            <a href="#projects" class="hover:text-amberbrand transition">Our Work</a>
+            <a href="#contact" class="hover:text-amberbrand transition">Contact</a>
+            <a href="https://www.instagram.com/jercasrvcs/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"
+              class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/10 hover:bg-amberbrand hover:text-navy text-white transition">
+              <i data-lucide="instagram" class="w-4 h-4"></i>
             </a>
           </div>
         </div>
-      </div>
-    </section>
-    <!-- SERVICES PROVIDED -->
-    <section class="section__container section__services" id="services">
-      <div class="section__services-header">
-        <h4>Professional Home Services in Ave Maria, FL</h4>
-        <p class="text-light">
-          We provide comprehensive handyman services to keep your home in
-          perfect condition.
-        </p>
-      </div>
-      <div class="section__services-content">
-        <div class="section__services-card">
-          <div class="section__services-card-icon">
-            <span class="material-symbols-outlined">construction</span>
-          </div>
-          <h4>General Construction</h4>
-          <p class="text-light">
-            From minor repairs to major renovations, we handle all aspects of
-            general construction with precision and care.
-          </p>
-        </div>
-        <div class="section__services-card">
-          <div class="section__services-card-icon">
-            <span class="material-symbols-outlined">format_paint</span>
-          </div>
-          <h4>Painting</h4>
-          <p class="text-light">
-            Transform your space with our professional painting services.
-            Interior or exterior, we deliver flawless results.
-          </p>
-        </div>
-        <div class="section__services-card">
-          <div class="section__services-card-icon">
-            <img src="assets/pw-icon-transparent.png" alt="pressure-cleaning" />
-          </div>
-          <h4>Pressure Cleaning</h4>
-          <p class="text-light">
-            Restore the beauty of your surfaces with our thorough pressure
-            cleaning services for driveways, decks, and more.
-          </p>
-        </div>
-        <div class="section__services-card">
-          <div class="section__services-card-icon">
-            <span class="material-symbols-outlined">cleaning_services</span>
-          </div>
-          <h4>General Cleaning</h4>
-          <p class="text-light">
-            Our general cleaning services ensure that your property is spotless
-            using eco-friendly products and methods.
-          </p>
-        </div>
-        <!-- <div class="section__services-card">
-          <div class="section__services-card-icon">
-            <span class="material-symbols-outlined"
-              ><span class="material-symbols-outlined"> plumbing </span></span
-            >
-          </div>
-          <h4 style="text-align: center">Plumbing Services</h4>
-          <p class="text-light">
-            Our plumbing services cover everything from leaky faucets to
-            complete installations, ensuring your plumbing systems run smoothly.
-          </p>
-        </div> -->
-        <div class="section__services-card">
-          <div class="section__services-card-icon">
-            <span class="material-symbols-outlined"
-              ><span class="material-symbols-outlined"> carpenter </span></span
-            >
-          </div>
-          <h4 style="text-align: center">General Woodworking</h4>
-          <p class="text-light">
-            Discover craftsmanship and creativity with our expert woodworking
-            services. Transforming ideas into beautiful, lasting pieces for your
-            home or project.
-          </p>
-        </div>
-        <div class="section__services-card">
-          <div class="section__services-card-icon">
-            <span class="material-symbols-outlined"
-              ><span class="material-symbols-outlined">
-                house_with_shield
-              </span></span
-            >
-          </div>
-          <h4 style="text-align: center">Hurricane Shutters installation</h4>
-          <p class="text-light">
-            Protect your home from the elements with our professional installation
-            and maintenance of hurricane shutters, ensuring safety and peace of mind.
-          </p>
+        <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-navlink/75">
+          <p>&copy; 2026 Jerca Services. All rights reserved.</p>
+          <p>Ave Maria, FL · (239) 692-3133</p>
         </div>
       </div>
-    </section>
-    <!-- GALLERY -->
-    <section class="section__container section__projects" id="projects">
-      <div class="section__projects-header">
-        <h4>Recent Projects</h4>
-        <p class="text-light">Take a look at some of our recent work</p>
-        <div class="gallery-filters">
-          <button class="filter-btn active" data-filter="all">All</button>
-          <button class="filter-btn" data-filter="construction">Construction</button>
-          <button class="filter-btn" data-filter="painting">Painting</button>
-          <button class="filter-btn" data-filter="cleaning">Cleaning</button>
-          <button class="filter-btn" data-filter="woodworking">Woodworking</button>
-        </div>
-      </div>
-      <div class="section__projects-gallery">
-        <section id="gallery">
-          <!-- General Construction -->
-          <a href="assets/patio_redesign.jpg" data-category="construction">
-            <img src="assets/patio_redesign.jpg" alt="Professional Patio Redesign in Ave Maria, FL" />
-          </a>
-          <a href="assets/waterprofing_patio.jpg" data-category="construction">
-            <img
-              src="assets/waterprofing_patio.jpg"
-              alt="Professional Patio Waterproofing in Ave Maria, FL"
-            />
-          </a>
-          <a href="assets/driveway_repair.jpg" data-category="construction">
-            <img src="assets/driveway_repair.jpg" alt="Professional Driveway Repair in Ave Maria, FL" />
-          </a>
-          <a href="assets/driveway_redo.jpg" data-category="construction">
-            <img src="assets/driveway_redo.jpg" alt="Professional Driveway Redo in Ave Maria, FL" />
-          </a>
-          <!-- Painting -->
-          
-
-          
-
-          <!-- Woodworking -->
-          <a href="assets/carpentry1.webp" data-category="woodworking">
-            <img src="assets/carpentry1.webp" alt="Professional Custom Woodworking in Ave Maria, FL" />
-          </a>
-          <a href="assets/carpentry2.webp" data-category="woodworking">
-            <img src="assets/carpentry2.webp" alt="Professional Custom Woodworking in Ave Maria, FL" />
-          </a>
-          <a href="assets/carpentry3.webp" data-category="woodworking">
-            <img src="assets/carpentry3.webp" alt="Professional Custom Woodworking in Ave Maria, FL" />
-          </a>
-          <a href="assets/carpentry4.webp" data-category="woodworking">
-            <img src="assets/carpentry4.webp" alt="Professional Custom Woodworking in Ave Maria, FL" />
-          </a>
-        </section>
-      </div>
-    </section>
-    <!-- TESTIMONIALS -->
-    <section class="section__container section__testimonials" id="testimonials">
-      <div class="section__testimonials-header">
-        <h4>What Our Clients Say</h4>
-
-        <p class="text-light">
-          Don't just take our word for it - hear from our satisfied customers
-        </p>
-      </div>
-      <div class="section__testimonials-card-container">
-        <div class="swiper">
-          <div class="swiper-wrapper">
-            <div class="swiper-slide">
-              <div class="testimony-card">
-                ⭐⭐⭐⭐⭐
-                <p class="text-light">
-                  <i>
-                    "Jerca Services did an amazing job with our kitchen
-                    renovation. They were professional, on time, and the quality
-                    of work exceeded our expectations."
-                  </i>
-                </p>
-
-                <h4>Sarah Johnson</h4>
-                <p class="text-light">Homeowner</p>
-              </div>
-            </div>
-            <div class="swiper-slide">
-              <div class="testimony-card">
-                ⭐⭐⭐⭐⭐
-                <p class="text-light">
-                  <i>
-                    "We've worked with Jerca in multiple properties and they
-                    consistently deliver excellent results. Their pressure
-                    cleaning service brought new life to our older buildings."
-                  </i>
-                </p>
-
-                <h4>Jacob Green</h4>
-                <p class="text-light">Property Manager</p>
-              </div>
-            </div>
-            <div class="swiper-slide">
-              <div class="testimony-card">
-                ⭐⭐⭐⭐⭐
-                <p class="text-light">
-                  <i>
-                    "The painting job they did on our home was flawless. The
-                    attention to detail and clean work area made the experience
-                    stress-free."
-                  </i>
-                </p>
-
-                <h4>Mike Sullivan</h4>
-                <p class="text-light">Building Manager</p>
-              </div>
-            </div>
-            <div class="swiper-slide">
-              <div class="testimony-card">
-                ⭐⭐⭐⭐⭐
-                <p class="text-light">
-                  <i>
-                    "Jerca Services transformed my home with their exceptional
-                    painting and cleaning services. Highly recommend!"
-                  </i>
-                </p>
-
-                <h4>Paul Stevens</h4>
-                <p class="text-light">Homeowner</p>
-              </div>
-            </div>
-          </div>
-          <div class="swiper-pagination"></div>
-        </div>
-      </div>
-    </section>
-    <!-- CONTACT FORM -->
-    <section class="section__container section__contact" id="contact">
-      <div class="section__contact-header">
-        <h4>Contact Us</h4>
-        <p class="text-light">
-          Have a question or need a quote? Get in touch with us today!
-        </p>
-      </div>
-      <div class="form-container">
-        <form id="contact-form">
-          <div class="form-group">
-            <label for="name">Name</label>
-            <input
-              type="text"
-              id="name"
-              name="name"
-              placeholder="Your full name"
-              required
-            />
-          </div>
-          <div class="form-group">
-            <label for="email">Email</label>
-            <input
-              type="email"
-              id="email"
-              name="email"
-              placeholder="Your email address"
-              required
-            />
-          </div>
-          <div class="form-group">
-            <label for="service">Service Needed</label>
-            <select name="service" id="service">
-              <option value="default">Select a service</option>
-              <option value="repairing">General Repairing</option>
-              <option value="painting">Painting</option>
-              <option value="plumbing">Plumbing</option>
-              <option value="pressure-washing">Pressure Washing</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="message">Message</label>
-            <textarea
-              name="message"
-              id="message"
-              placeholder="Tell us about your project"
-              cols="4"
-              rows="5"
-            ></textarea>
-          </div>
-          <button type="submit">
-            <span class="material-symbols-outlined">Send</span>
-            Send Message
-          </button>
-        </form>
-        <div class="section__contact-contact-info">
-          <div class="contact-group">
-            <span class="material-symbols-outlined">phone</span>
-            <div>
-              <h4>Phone</h4>
-              <p class="text-light">(239) 692-3133</p>
-              <p class="text-light">Available 24/7!</p>
-            </div>
-          </div>
-          <div class="contact-group">
-            <span class="material-symbols-outlined">email</span>
-            <div>
-              <h4>Email</h4>
-              <p class="text-light">Jerca2@hotmail.com</p>
-              <p class="text-light">Get your response within 24hrs!</p>
-            </div>
-          </div>
-          <div class="contact-group">
-            <span class="material-symbols-outlined">map</span>
-            <div>
-              <h4>Location</h4>
-              <p class="text-light">5412 Cameron Dr</p>
-              <p class="text-light">Ave Maria, FL</p>
-            </div>
-          </div>
-        </div>
-      </div>
-      <dialog id="modal">
-        <div class="modal-content">
-          <p id="modal-msg">Message was sent succesfully!</p>
-          <button id="closeModal" type="button">Close</button>
-        </div>
-      </dialog>
-    </section>
-    <!-- FOOTER -->
-    <footer class="section__container section__footer">
-      <div class="section__footer-content">
-        <div class="section__footer-header">
-          <h4>Jerca Services</h4>
-          <p class="text-light">
-            Your trusted partner in construction and cleaning services.
-          </p>
-        </div>
-        <div class="section__footer-socials">
-          <a href="#">
-            <i class="ri-facebook-box-fill"></i>
-          </a>
-          <a href="https://www.instagram.com/jercasrvcs/">
-            <i class="ri-instagram-fill"></i>
-          </a>
-          <a href="#">
-            <i class="ri-twitter-x-line"></i>
-          </a>
-        </div>
-      </div>
-      <p class="footer">© 2025 Jerca Services. All rights reserved.</p>
     </footer>
-    <div class="website__creator">
-      <p>
-        website by
-        <span
-          ><a
-            class="website__creator-link"
-            href="https://github.com/JonnyDeev"
-            target="_blank"
-            >JonnyDeev</a
-          ></span
-        >
-      </p>
+
+    <div id="lightbox-modal" class="hidden fixed inset-0 z-50 bg-navy/85 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+      <div class="relative w-full max-w-2xl rounded-2xl bg-white shadow-2xl overflow-hidden">
+        <div class="flex items-center justify-between px-5 py-4 bg-navy text-white">
+          <div>
+            <span id="lightbox-category" class="text-[11px] font-bold uppercase tracking-widest text-amberbrand"></span>
+            <h3 id="lightbox-title" class="font-display font-bold text-lg text-white"></h3>
+          </div>
+          <button id="lightbox-close" type="button" aria-label="Close project preview" class="p-1.5 rounded-lg hover:bg-white/10 text-white transition">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+        <div id="lightbox-visual" class="bg-slatebg p-6 sm:p-8"></div>
+        <div class="px-5 pb-6 pt-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-t border-slate-100">
+          <p id="lightbox-desc" class="text-sm text-mutedslate"></p>
+          <div class="flex items-center gap-2 shrink-0">
+            <button id="lightbox-prev" type="button" aria-label="Previous project" class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-300 hover:border-amberbrand text-navy transition">
+              <i data-lucide="chevron-left" class="w-4 h-4"></i>
+            </button>
+            <button id="lightbox-next" type="button" aria-label="Next project" class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-300 hover:border-amberbrand text-navy transition">
+              <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </button>
+            <button id="lightbox-quote" type="button" class="inline-flex items-center gap-1.5 rounded-lg bg-amberbrand hover:bg-amberbrand-hover text-navy font-bold text-xs px-4 py-2.5 transition">
+              Quote Similar
+            </button>
+          </div>
+        </div>
+      </div>
     </div>
 
-    <!-- SWIPERJS -->
-    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-    <!-- LightGallery -->
-    <script src="https://cdn.jsdelivr.net/npm/lightgallery@2.7.1/lightgallery.min.js"></script>
-    <!-- LightGallergy Plugins -->
-    <script src="https://cdn.jsdelivr.net/npm/lightgallery@2.7.1/plugins/thumbnail/lg-thumbnail.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/lightgallery@2.7.1/plugins/zoom/lg-zoom.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/lightgallery@2.7.1/plugins/video/lg-video.min.js"></script>
-    <!-- ScrollReveal -->
-    <script src="https://unpkg.com/scrollreveal"></script>
-    <script src="./scripts/script.js"></script>
+    <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-navy/80 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+      <div class="w-full max-w-md rounded-2xl bg-white p-7 text-center shadow-2xl">
+        <div class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-amber-tint text-amberbrand">
+          <i data-lucide="check-circle-2" class="w-8 h-8"></i>
+        </div>
+        <h3 id="confirm-title" class="font-display font-bold text-xl text-navy">Message sent successfully!</h3>
+        <p id="confirm-body" class="mt-2 text-sm text-mutedslate"></p>
+        <button id="confirm-close" type="button" class="mt-6 inline-flex items-center justify-center rounded-xl bg-amberbrand hover:bg-amberbrand-hover text-navy font-bold text-sm px-6 py-2.5 transition">
+          Close
+        </button>
+      </div>
+    </div>
+
+    <script src="scripts/script.js"></script>
   </body>
 </html>
-
-<!-- TODO: ADD PHONE NUM INPUT IN CONTACT FORM -->
