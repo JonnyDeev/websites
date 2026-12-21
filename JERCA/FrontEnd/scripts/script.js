@@ -9,8 +9,8 @@ const SERVICES = [
   {
     title: "Painting",
     icon: "paintbrush",
-    image: "assets/modern_kitchen2.jpg",
-    alt: "Finished kitchen with painted walls, cabinets, and stone-look flooring",
+    image: "assets/painting-card.jpg",
+    alt: "White house with a dark roof, black garage door, and palm trees",
     desc: "Interior painting and finish work for rooms such as kitchens and bathrooms.",
   },
   {
